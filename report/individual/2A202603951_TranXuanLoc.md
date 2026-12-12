@@ -6,6 +6,8 @@
 
 Toàn bộ kết quả dưới đây là **mô phỏng** trên `drive_course` của AI20K-AV-SIM, bước 0,05 s, với 5 seed tuning và 5 seed eval sinh từ MSSV. Kết quả chính và bonus do `run_all.py all --mssv 2A202603951 --fallback --bonus` sinh ra. [JSON kết quả](../../src/av/results.json) · [Nhật ký chạy](../../src/av/results/runs.csv).
 
+Ở mỗi bước mô phỏng, `run_episode` kiểm đề xuất mới qua cổng bất định và guard, rồi kiểm lại kế hoạch đang chạy bằng quan sát hiện tại. Nếu đề xuất mới bị chặn, `resume` có thể quay về kế hoạch đã chạy trước đó. Nếu chính kế hoạch đang chạy bị guard chặn, kế hoạch đó bị loại. Sự phân biệt này quan trọng khi đọc TN E vì `resume` chỉ có thể lặp lại kế hoạch cũ trong trường hợp kế hoạch được lưu. [Mã vòng kín và hand-back](../../src/av/av_lab/solution.py).
+
 ## 0. Dự đoán so với kết quả
 
 | TN | Dự đoán ghi trước khi chạy | Kết quả đo và giải thích |
@@ -29,6 +31,7 @@ Seed tuning. Mỗi ô ghi **tới đích / va chạm** trên 5 lượt, sau đó
 
 - τ được chọn là **0,6** theo `choose` trên tuning. Cấu hình này hòa τ = ∞ về tới đích, va chạm và takeover/lần, rồi được chọn vì giá trị τ nhỏ hơn. Trên 5 seed eval với guard mặc định, tới đích 4/5, va chạm 1/5, timeout 0/5, takeover/lần 6,6.
 - Guard được chọn là **lane_ttc3** theo `choose` trên tuning vì có 5/5 tới đích, 0/5 va chạm và ít takeover nhất trong nhóm có cùng kết quả đó. Trên 5 seed eval với τ tắt và cổng tuổi tắt, tới đích 4/5, va chạm 1/5, timeout 0/5, takeover/lần 6,6.
+- Hai cấu hình được chọn có cùng 6,6 takeover/lần trên eval, nhưng cách can thiệp khác nhau. TN A với τ = 0,6 và guard mặc định có 0,6 takeover do bất định và 6,0 do guard mỗi lượt. TN B với `lane_ttc3` và τ tắt có cả 6,6 takeover/lần do guard. Tổng lượt can thiệp giống nhau có thể che khuất vai trò của từng cổng.
 - Với guard mặc định và cổng τ tắt trên tuning, `tau.info` ghi 437 đề xuất. AUROC chung là **0,616**, nhóm `unsure` là **0,873** (44 mẫu lỗi) và nhóm `confident` là **0,323** (38 mẫu lỗi). Đề xuất confident có năm phiếu cùng đáp án nên u = 0, trong khi ngay cả một đề xuất đúng cũng có thể có phiếu thiểu số và u > 0. Với guard mặc định trên tuning, hạ τ từ ∞ xuống 0,2 làm takeover do bất định tăng từ 0,0 lên 4,2 lần/lượt. Va chạm giữ ở 0/5 và timeout tăng từ 0/5 lên 1/5.
 - Guard làn có thể chặn lỗi `confident` khi làn đích không tồn tại hoặc có xe. Guard kết hợp TTC còn có thể chặn đề xuất hướng xe tới khoảng hở phía trước quá ngắn. Kiểm tra chẩn đoán trên cùng tuning, τ = ∞, độ trễ 0,5 s và `replan` ghi nhận `lane` từ chối 14/46 đề xuất confident ngay lúc về (10 `no_lane`, 4 `lane_occupied`), còn `lane_ttc3` từ chối 13/38 (6 `no_lane`, 7 `lane_occupied`, 1 `ttc`, một đề xuất có thể có nhiều lý do). `contract` từ chối 0/45 lỗi confident lúc về vì các đề xuất sai nội dung này vẫn có thể đúng kiểu. Mẫu đến thay đổi theo diễn tiến từng lượt, nên các tỷ lệ này mô tả từng thiết kế trên chính các lượt của nó.
 
@@ -120,4 +123,4 @@ Blend trong 0,5 s giảm peak quanh lúc đổi quyền khoảng 89,6%. Peak ngo
 
 ## Ghi nhận hỗ trợ
 
-Dùng Codex (AI) để rà rubric và mã khởi đầu, triển khai TODO và bonus, soạn dự đoán trước khi chạy, thực thi test/thí nghiệm và soạn báo cáo từ kết quả. Tài liệu dùng là README, rubric, quy tắc, mẫu báo cáo và mã mô phỏng có sẵn của Day 26.
+Codex (AI) tham gia triển khai mã AV, soạn dự đoán và báo cáo, chạy kiểm thử và thí nghiệm. Bài thực hiện theo hướng dẫn, rubric và mã mô phỏng Day 26.
