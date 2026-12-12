@@ -6,6 +6,8 @@
 
 Toàn bộ kết quả dưới đây là **mô phỏng** trên `drive_course` của AI20K-AV-SIM, bước 0,05 s, với 5 seed tuning và 5 seed eval sinh từ MSSV. Kết quả chính và bonus do `run_all.py all --mssv 2A202603951 --fallback --bonus` sinh ra. [JSON kết quả](../../src/av/results.json) · [Nhật ký chạy](../../src/av/results/runs.csv).
 
+Kết quả của cả sáu nhóm thí nghiệm dùng cùng mã nguồn có `solution_sha` là `d2d309e63496`. Phiên chạy dùng Python 3.13.17 và NumPy 2.5.5. Sau khi cài `requirements.txt`, chạy `python verify.py --rerun` từ `src/av` để đối chiếu seed theo MSSV, dự đoán, các tệp kết quả và số trích trong báo cáo. Lệnh này chạy lại mô phỏng để kiểm tra kết quả đã lưu. [Bộ kiểm AV](../../src/av/verify.py) · [Các tệp CSV](../../src/av/results/).
+
 Ở mỗi bước mô phỏng, `run_episode` kiểm đề xuất mới qua cổng bất định và guard, rồi kiểm lại kế hoạch đang chạy bằng quan sát hiện tại. Nếu đề xuất mới bị chặn, `resume` có thể quay về kế hoạch đã chạy trước đó. Nếu chính kế hoạch đang chạy bị guard chặn, kế hoạch đó bị loại. Sự phân biệt này quan trọng khi đọc TN E vì `resume` chỉ có thể lặp lại kế hoạch cũ trong trường hợp kế hoạch được lưu. [Mã vòng kín và hand-back](../../src/av/av_lab/solution.py).
 
 ## 0. Dự đoán so với kết quả
