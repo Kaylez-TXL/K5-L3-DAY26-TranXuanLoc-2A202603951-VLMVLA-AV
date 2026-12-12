@@ -123,4 +123,6 @@ Blend trong 0,5 s giảm peak quanh lúc đổi quyền khoảng 89,6%. Peak ngo
 
 ## Ghi nhận hỗ trợ
 
-Codex (AI) tham gia triển khai mã AV, soạn dự đoán và báo cáo, chạy kiểm thử và thí nghiệm. Bài thực hiện theo hướng dẫn, rubric và mã mô phỏng Day 26.
+**Phần thực hiện cá nhân.** Tôi chạy lại bộ kiểm thử, đọc và kiểm tra mã AV, đọc số liệu từ các lượt chạy và rà soát kết quả trình bày trong báo cáo.
+
+**Hỗ trợ.** Codex hỗ trợ triển khai mã, chạy kiểm thử và thí nghiệm, soạn bản nháp dự đoán và báo cáo.
